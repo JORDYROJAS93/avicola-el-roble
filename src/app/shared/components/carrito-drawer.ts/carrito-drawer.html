@@ -1,0 +1,138 @@
+<!-- Fondo oscuro al abrir -->
+@if (carritoService.abierto()) {
+  <div class="offcanvas-backdrop fade show" (click)="carritoService.cerrar()"></div>
+}
+
+<div
+  class="offcanvas offcanvas-end border-0 shadow"
+  [class.show]="carritoService.abierto()"
+  [style.visibility]="carritoService.abierto() ? 'visible' : 'hidden'"
+  tabindex="-1"
+  id="offcanvasCarrito"
+  aria-labelledby="offcanvasCarritoLabel">
+  <div class="offcanvas-header bg-granja text-light">
+    <h5 class="offcanvas-title fw-bold d-flex align-items-center gap-2 text-truncate" id="offcanvasCarritoLabel">
+      <i class="bi bi-cart3 flex-shrink-0"></i>
+      <span class="text-truncate">Mi Pedido ({{ carritoService.totalUnidades() }})</span>
+    </h5>
+    <button
+      type="button"
+      class="btn-close btn-close-white flex-shrink-0"
+      (click)="carritoService.cerrar()"
+      aria-label="Cerrar"></button>
+  </div>
+
+  <div class="offcanvas-body d-flex flex-column p-3 overflow-x-hidden">
+    @if (carritoService.items().length === 0) {
+      <div class="my-auto text-center py-5 px-3">
+        <i class="bi bi-basket fs-1 text-muted d-block mb-2"></i>
+        <h6 class="fw-bold">Tu carrito está vacío</h6>
+        <p class="text-muted small mb-3">
+          Agrega gallinas, polluelos o huevos fértiles desde el catálogo para armar tu pedido.
+        </p>
+        <button
+          type="button"
+          class="btn btn-granja rounded-pill px-4 btn-sm"
+          (click)="carritoService.cerrar()">
+          Seguir explorando
+        </button>
+      </div>
+    } @else {
+      <!-- Lista de ítems -->
+      <div class="flex-grow-1 overflow-y-auto overflow-x-hidden pe-1">
+        @for (item of carritoService.items(); track item.producto.id) {
+          <div class="card border-0 bg-light rounded-3 p-2.5 mb-2.5">
+            <div class="d-flex gap-2 align-items-center min-w-0">
+              <img
+                [src]="item.producto.imagenUrl || 'https://placehold.co/80x80/2d5a27/ffffff?text=Ave'"
+                [alt]="item.producto.nombre"
+                width="54"
+                height="54"
+                class="rounded object-fit-cover flex-shrink-0">
+
+              <div class="flex-grow-1 min-w-0">
+                <div class="fw-bold small text-truncate" [title]="item.producto.nombre">
+                  {{ item.producto.nombre }}
+                </div>
+                <small class="text-muted d-block text-truncate">{{ item.producto.raza }}</small>
+                <span class="fw-semibold text-granja small">
+                  {{ (item.producto.precio * item.cantidad) | currency:'PEN':'S/ ' }}
+                </span>
+              </div>
+
+              <!-- Controles de cantidad -->
+              <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary btn-sm px-2 py-0"
+                  (click)="carritoService.actualizarCantidad(item.producto.id!, item.cantidad - 1)">
+                  -
+                </button>
+                <span class="fw-bold small px-1">{{ item.cantidad }}</span>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary btn-sm px-2 py-0"
+                  [disabled]="item.cantidad >= item.producto.stock"
+                  (click)="carritoService.actualizarCantidad(item.producto.id!, item.cantidad + 1)">
+                  +
+                </button>
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-link text-danger p-1 flex-shrink-0"
+                title="Quitar"
+                (click)="carritoService.eliminar(item.producto.id!)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Datos opcionales y resumen -->
+      <div class="border-top pt-3 mt-2 flex-shrink-0">
+        <div class="mb-2">
+          <input
+            type="text"
+            class="form-control form-control-sm bg-light"
+            placeholder="Tu nombre (opcional)"
+            [ngModel]="nombreCliente()"
+            (ngModelChange)="nombreCliente.set($event)">
+        </div>
+        <div class="mb-3">
+          <input
+            type="text"
+            class="form-control form-control-sm bg-light"
+            placeholder="Distrito o método de entrega (opcional)"
+            [ngModel]="notasEntrega()"
+            (ngModelChange)="notasEntrega.set($event)">
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="fw-semibold text-muted">Total estimado:</span>
+          <span class="fs-5 fw-bold text-granja">
+            {{ carritoService.totalPrecio() | currency:'PEN':'S/ ' }}
+          </span>
+        </div>
+
+        <div class="d-grid gap-2">
+          <a
+            [href]="carritoService.generarLinkPedidoWhatsApp(nombreCliente(), notasEntrega())"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-granja rounded-pill py-2 fw-semibold">
+            <i class="bi bi-whatsapp me-2"></i>Enviar Pedido por WhatsApp
+          </a>
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary btn-sm rounded-pill"
+            (click)="carritoService.vaciar()">
+            Vaciar carrito
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,1 +1,48 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  --color-primario: #2d5a27;       /* Verde bosque (naturaleza, campo) */
+  --color-primario-oscuro: #1e3d1a;
+  --color-secundario: #d98a2b;     /* Ámbar / Dorado (calidez, huevos, Brahma) */
+  --color-fondo: #faf8f5;          /* Crema muy suave (cáscara de huevo) */
+  --color-texto: #2b2b2b;
+  --color-acento: #8c4a27;         /* Tierra / Terracota */
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Botones personalizados sobre Bootstrap */
+.btn-granja {
+  background-color: var(--color-primario);
+  color: #ffffff;
+  border: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-granja:hover {
+  background-color: var(--color-primario-oscuro);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-dorado {
+  background-color: var(--color-secundario);
+  color: #ffffff;
+  border: none;
+}
+
+.btn-dorado:hover {
+  background-color: #b8711d;
+  color: #ffffff;
+}
+
+.text-granja {
+  color: var(--color-primario) !important;
+}
+
+.bg-granja {
+  background-color: var(--color-primario) !important;
+}

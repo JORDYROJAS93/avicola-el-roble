@@ -1,0 +1,7 @@
+.admin-header {
+  background: linear-gradient(135deg, var(--color-primario-oscuro) 0%, var(--color-primario) 100%);
+}
+
+.object-fit-cover {
+  object-fit: cover;
+}

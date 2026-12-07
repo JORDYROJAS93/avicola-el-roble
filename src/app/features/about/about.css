@@ -1,0 +1,42 @@
+.about-header {
+  background: linear-gradient(135deg, var(--color-primario-oscuro) 0%, var(--color-primario) 100%);
+}
+
+.tarjeta-experiencia {
+  position: relative;
+  margin-top: -2rem;
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+@media (min-width: 768px) {
+  .tarjeta-experiencia {
+    max-width: 340px;
+  }
+}
+
+.icono-exp {
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-secundario);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.icono-pilar {
+  width: 48px;
+  height: 48px;
+  background-color: rgba(45, 90, 39, 0.12);
+  color: var(--color-primario);
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: rgba(45, 90, 39, 0.08);
+  color: var(--color-primario);
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+  border-color: rgba(45, 90, 39, 0.25);
+}

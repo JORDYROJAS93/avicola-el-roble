@@ -1,0 +1,29 @@
+.login-wrapper {
+  min-height: 75vh;
+}
+
+.login-header {
+  background: linear-gradient(135deg, var(--color-primario-oscuro) 0%, var(--color-primario) 100%);
+}
+
+.login-badge {
+  width: 52px;
+  height: 52px;
+  background-color: var(--color-secundario);
+  color: #ffffff;
+}
+
+.btn-google {
+  background-color: #ffffff;
+  color: #2b2b2b;
+  border: 1px solid #d6d9de;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+  transition: all 0.2s ease;
+}
+
+.btn-google:hover:not(:disabled) {
+  background-color: #f8f9fa;
+  border-color: var(--color-primario);
+  color: var(--color-primario-oscuro);
+}

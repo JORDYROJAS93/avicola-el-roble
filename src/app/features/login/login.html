@@ -1,0 +1,99 @@
+<section class="login-wrapper py-5 d-flex align-items-center">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-5">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden bg-white">
+          <div class="login-header text-light text-center p-4">
+            <span class="login-badge d-inline-flex align-items-center justify-content-center rounded-circle mb-2">
+              <i class="bi bi-feather fs-4"></i>
+            </span>
+            <h3 class="fw-bold mb-1">Avícola El Roble</h3>
+            <p class="small mb-0 opacity-85">Acceso con cuenta de Google</p>
+          </div>
+
+          <div class="card-body p-4 p-md-5">
+            <!-- Mensajes de error -->
+            @if (errorMensaje()) {
+              <div class="alert alert-danger d-flex align-items-start gap-2 rounded-3 small" role="alert">
+                <i class="bi bi-exclamation-triangle-fill mt-0.5"></i>
+                <div>{{ errorMensaje() }}</div>
+              </div>
+            }
+
+            <!-- Si el usuario ya tiene sesión iniciada -->
+            @if (authService.authReady() && authService.isLoggedIn()) {
+              <div class="text-center">
+                @if (authService.currentUser()?.photoURL) {
+                  <img
+                    [src]="authService.currentUser()?.photoURL"
+                    alt="Foto de perfil"
+                    width="64"
+                    height="64"
+                    class="rounded-circle shadow-sm mb-3">
+                }
+                <h5 class="fw-bold mb-1">{{ authService.currentUser()?.displayName || 'Usuario' }}</h5>
+                <p class="text-muted small mb-3">{{ authService.currentUser()?.email }}</p>
+
+                @if (authService.isAdmin()) {
+                  <div class="alert alert-success small rounded-3 text-start">
+                    <i class="bi bi-shield-check me-1"></i>
+                    Tu cuenta está autorizada como <strong>Administrador</strong>.
+                  </div>
+                  <div class="d-grid gap-2">
+                    <a routerLink="/admin" class="btn btn-granja rounded-pill py-2 fw-semibold">
+                      <i class="bi bi-speedometer2 me-2"></i>Ir al Panel Administrador
+                    </a>
+                    <button type="button" class="btn btn-outline-secondary rounded-pill py-2 btn-sm" (click)="cerrarSesion()">
+                      Cerrar sesión
+                    </button>
+                  </div>
+                } @else {
+                  <div class="alert alert-warning small rounded-3 text-start">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Iniciaste sesión correctamente, pero este correo no figura en la lista de administradores.
+                  </div>
+                  <div class="d-grid gap-2">
+                    <a routerLink="/catalogo" class="btn btn-granja rounded-pill py-2 fw-semibold">
+                      Explorar el Catálogo
+                    </a>
+                    <button type="button" class="btn btn-outline-secondary rounded-pill py-2 btn-sm" (click)="cerrarSesion()">
+                      Cambiar de cuenta
+                    </button>
+                  </div>
+                }
+              </div>
+            } @else {
+              <!-- Vista para iniciar sesión -->
+              <div class="text-center mb-4">
+                <h5 class="fw-bold">Bienvenido</h5>
+                <p class="text-muted small mb-0">
+                  Usa tu cuenta de Google para acceder a tu perfil o administrar el inventario de la granja.
+                </p>
+              </div>
+
+              <div class="d-grid gap-3">
+                <button
+                  type="button"
+                  class="btn btn-google rounded-pill py-2.5 fw-semibold d-flex align-items-center justify-content-center gap-2 shadow-sm"
+                  [disabled]="cargando()"
+                  (click)="iniciarConGoogle()">
+                  @if (cargando()) {
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    <span>Conectando con Google...</span>
+                  } @else {
+                    <i class="bi bi-google fs-5"></i>
+                    <span>Continuar con Google</span>
+                  }
+                </button>
+
+                <a routerLink="/" class="btn btn-link text-muted text-decoration-none small">
+                  <i class="bi bi-arrow-left me-1"></i>Volver al inicio
+                </a>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

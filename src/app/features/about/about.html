@@ -1,0 +1,143 @@
+<!-- ENCABEZADO DE SECCIÓN -->
+<section class="about-header py-5 text-light">
+  <div class="container py-lg-3">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <span class="badge bg-warning text-dark fw-semibold px-3 py-2 rounded-pill mb-3">
+          Nuestra Historia y Filosofía
+        </span>
+        <h1 class="display-5 fw-bold mb-3">Pasión por la Avicultura Ornamental y Productiva</h1>
+        <p class="lead opacity-90 mb-0">
+          En <strong>Avícola El Roble</strong> combinamos crianza responsable, bioseguridad y selección genética
+          para ofrecer aves sanas, dóciles y productivas.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORIA / QUIÉNES SOMOS -->
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="position-relative">
+          <img
+            src="https://placehold.co/800x550/2d5a27/ffffff?text=Avicola+El+Roble+-+Crianza+Responsable"
+            alt="Instalaciones de la granja avícola"
+            class="img-fluid rounded-4 shadow">
+          <div class="tarjeta-experiencia bg-white p-3 p-md-4 rounded-4 shadow border">
+            <div class="d-flex align-items-center gap-3">
+              <span class="icono-exp rounded-circle d-inline-flex align-items-center justify-content-center">
+                <i class="bi bi-feather fs-4"></i>
+              </span>
+              <div>
+                <h5 class="fw-bold text-granja mb-0">Crianza Dedicada</h5>
+                <small class="text-muted">Especialistas en Brahma, Silkie y Ponedoras</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <span class="text-uppercase fw-bold small text-granja">Sobre Nosotros</span>
+        <h2 class="fw-bold mt-1 mb-3">Más que una tienda, un proyecto de crianza consciente</h2>
+        <p class="text-muted">
+          Nacimos con el objetivo de acercar razas avícolas extraordinarias tanto a familias que buscan
+          aves ornamentales de carácter dócil para su jardín o parcela, como a emprendedores que requieren
+          gallinas ponedoras de alto rendimiento.
+        </p>
+        <p class="text-muted mb-4">
+          Cada etapa —desde la selección de reproductores y la recolección de huevos fértiles hasta el
+          levante de polluelos— se realiza bajo supervisión diaria, cuidando la nutrición y el bienestar
+          animal en todo momento.
+        </p>
+
+        <div class="row g-3 mb-4">
+          <div class="col-6">
+            <div class="p-3 bg-white rounded-3 border">
+              <h4 class="fw-bold text-granja mb-0">+10 Razas</h4>
+              <small class="text-muted">Ornamentales y de postura</small>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="p-3 bg-white rounded-3 border">
+              <h4 class="fw-bold text-granja mb-0">100%</h4>
+              <small class="text-muted">Control sanitario y trazabilidad</small>
+            </div>
+          </div>
+        </div>
+
+        <a routerLink="/catalogo" class="btn btn-granja rounded-pill px-4 py-2 fw-semibold">
+          Explorar Nuestras Aves <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILARES DE TRABAJO -->
+<section class="py-5 bg-white border-top border-bottom">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="text-uppercase fw-bold small text-granja">Cómo Trabajamos</span>
+      <h2 class="fw-bold mt-1">Nuestros 4 Pilares de Crianza</h2>
+    </div>
+
+    <div class="row g-4">
+      @for (pilar of pilares; track pilar.titulo) {
+        <div class="col-sm-6 col-lg-3">
+          <div class="card h-100 border-0 bg-light rounded-4 p-4">
+            <span class="icono-pilar rounded-3 d-inline-flex align-items-center justify-content-center mb-3">
+              <i class="bi {{ pilar.icono }} fs-4"></i>
+            </span>
+            <h5 class="fw-bold">{{ pilar.titulo }}</h5>
+            <p class="text-muted small mb-0">{{ pilar.descripcion }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- PREGUNTAS FRECUENTES (FAQ) -->
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="text-center mb-4">
+          <span class="text-uppercase fw-bold small text-granja">Resolvemos tus dudas</span>
+          <h2 class="fw-bold mt-1">Preguntas Frecuentes</h2>
+        </div>
+
+        <div class="accordion shadow-sm rounded-4 overflow-hidden" id="accordionFaq">
+          @for (faq of preguntasFrecuentes; track faq.id; let primero = $first) {
+            <div class="accordion-item border-0 border-bottom">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button fw-semibold"
+                  [class.collapsed]="!primero"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  [attr.data-bs-target]="'#' + faq.id"
+                  [attr.aria-expanded]="primero">
+                  {{ faq.pregunta }}
+                </button>
+              </h2>
+              <div
+                [id]="faq.id"
+                class="accordion-collapse collapse"
+                [class.show]="primero"
+                data-bs-parent="#accordionFaq">
+                <div class="accordion-body text-muted">
+                  {{ faq.respuesta }}
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

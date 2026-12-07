@@ -1,0 +1,345 @@
+@if (authService.isAdmin()) {
+  <section class="admin-header py-4 text-light">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+      <div>
+        <span class="badge bg-warning text-dark fw-semibold mb-1">Panel de Control</span>
+        <h2 class="fw-bold mb-0">Administración de Granja y Tienda</h2>
+      </div>
+      <div class="small opacity-90">
+        <i class="bi bi-shield-check me-1"></i>Conectado como: <strong>{{ authService.currentUser()?.email }}</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-4 py-lg-5">
+    <div class="container">
+      <!-- ALERTA DE ACCIÓN -->
+      @if (alerta(); as msg) {
+        <div class="alert alert-{{ msg.tipo }} alert-dismissible fade show rounded-3 shadow-sm" role="alert">
+          <i class="bi {{ msg.tipo === 'success' ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill' }} me-2"></i>
+          {{ msg.texto }}
+          <button type="button" class="btn-close" (click)="alerta.set(null)" aria-label="Cerrar"></button>
+        </div>
+      }
+
+      <!-- TARJETAS DE RESUMEN -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+            <small class="text-muted fw-semibold">Total Productos</small>
+            <h3 class="fw-bold text-granja mb-0 mt-1">{{ resumen().total }}</h3>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+            <small class="text-muted fw-semibold">Con Stock</small>
+            <h3 class="fw-bold text-success mb-0 mt-1">{{ resumen().disponibles }}</h3>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+            <small class="text-muted fw-semibold">Agotados</small>
+            <h3 class="fw-bold text-danger mb-0 mt-1">{{ resumen().agotados }}</h3>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+            <small class="text-muted fw-semibold">En Portada (Destacados)</small>
+            <h3 class="fw-bold text-warning mb-0 mt-1">{{ resumen().destacados }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- COLUMNA IZQUIERDA: FORMULARIO CREAR / EDITAR -->
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
+            <div class="card-header bg-granja text-light py-3 px-4 d-flex justify-content-between align-items-center">
+              <h5 class="mb-0 fw-bold">
+                <i class="bi {{ editandoId() ? 'bi-pencil-square' : 'bi-plus-circle' }} me-2"></i>
+                {{ editandoId() ? 'Editar Producto' : 'Nuevo Producto / Ave' }}
+              </h5>
+              @if (editandoId()) {
+                <button type="button" class="btn btn-sm btn-outline-light rounded-pill" (click)="prepararNuevo()">
+                  Cancelar
+                </button>
+              }
+            </div>
+
+            <div class="card-body p-4">
+              <form [formGroup]="productoForm" (ngSubmit)="guardarProducto()">
+                <!-- Nombre -->
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold">Nombre del producto *</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="nombre"
+                    placeholder="Ej. Gallina Brahma Armiñada Juvenil">
+                  @if (productoForm.controls.nombre.touched && productoForm.controls.nombre.invalid) {
+                    <small class="text-danger">Ingresa un nombre válido (mínimo 3 caracteres).</small>
+                  }
+                </div>
+
+                <!-- Categoría y Raza -->
+                <div class="row g-2 mb-3">
+                  <div class="col-sm-6">
+                    <label class="form-label small fw-semibold">Categoría *</label>
+                    <select class="form-select" formControlName="categoria">
+                      <option value="gallinas">Gallinas</option>
+                      <option value="polluelos">Polluelos</option>
+                      <option value="huevos">Huevos</option>
+                      <option value="accesorios">Accesorios</option>
+                    </select>
+                  </div>
+
+                  <div class="col-sm-6">
+                    <label class="form-label small fw-semibold">Raza *</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      list="listaRazas"
+                      formControlName="raza"
+                      placeholder="Ej. Brahma, Silkie...">
+                    <datalist id="listaRazas">
+                      @for (r of razasSugeridas; track r) {
+                        <option [value]="r"></option>
+                      }
+                    </datalist>
+                    @if (productoForm.controls.raza.touched && productoForm.controls.raza.invalid) {
+                      <small class="text-danger">La raza es obligatoria.</small>
+                    }
+                  </div>
+                </div>
+
+                <!-- Precio y Stock -->
+                <div class="row g-2 mb-3">
+                  <div class="col-sm-6">
+                    <label class="form-label small fw-semibold">Precio (S/) *</label>
+                    <input
+                      type="number"
+                      step="0.50"
+                      class="form-control"
+                      formControlName="precio">
+                    @if (productoForm.controls.precio.touched && productoForm.controls.precio.invalid) {
+                      <small class="text-danger">Ingresa un precio mayor a 0.</small>
+                    }
+                  </div>
+
+                  <div class="col-sm-6">
+                    <label class="form-label small fw-semibold">Stock disponible *</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      formControlName="stock">
+                  </div>
+                </div>
+
+                <!-- Edad y Sexo -->
+                <div class="row g-2 mb-3">
+                  <div class="col-sm-6">
+                    <label class="form-label small fw-semibold">Edad / Presentación</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="edad"
+                      placeholder="Ej. 5 meses / Docena">
+                  </div>
+
+                  <div class="col-sm-6">
+                    <label class="form-label small fw-semibold">Sexo</label>
+                    <select class="form-select" formControlName="sexo">
+                      <option value="Hembra">Hembra</option>
+                      <option value="Macho">Macho</option>
+                      <option value="Sin sexar">Sin sexar</option>
+                      <option value="No aplica">No aplica (Huevos/Otros)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- URL de Imagen -->
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold">URL de imagen</label>
+                  <input
+                    type="url"
+                    class="form-control"
+                    formControlName="imagenUrl"
+                    placeholder="https://...">
+                  @if (productoForm.controls.imagenUrl.value) {
+                    <div class="mt-2 text-center bg-light p-2 rounded-3 border">
+                      <img
+                        [src]="productoForm.controls.imagenUrl.value"
+                        alt="Vista previa"
+                        class="rounded"
+                        style="max-height: 120px; object-fit: cover;">
+                    </div>
+                  }
+                </div>
+
+                <!-- Descripción -->
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold">Descripción *</label>
+                  <textarea
+                    rows="3"
+                    class="form-control"
+                    formControlName="descripcion"
+                    placeholder="Detalles de vacunación, postura, temperamento o fertilidad..."></textarea>
+                  @if (productoForm.controls.descripcion.touched && productoForm.controls.descripcion.invalid) {
+                    <small class="text-danger">Escribe una descripción de al menos 10 caracteres.</small>
+                  }
+                </div>
+
+                <!-- Destacado en Home -->
+                <div class="form-check form-switch mb-4">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="switchDestacado"
+                    formControlName="destacado">
+                  <label class="form-check-label small fw-semibold" for="switchDestacado">
+                    Destacar en la página principal (Home)
+                  </label>
+                </div>
+
+                <div class="d-grid gap-2">
+                  <button
+                    type="submit"
+                    class="btn btn-granja rounded-pill py-2 fw-semibold"
+                    [disabled]="guardando()">
+                    @if (guardando()) {
+                      <span class="spinner-border spinner-border-sm me-2"></span>Guardando...
+                    } @else {
+                      <i class="bi bi-check2-circle me-1"></i>
+                      {{ editandoId() ? 'Guardar Cambios' : 'Publicar Producto' }}
+                    }
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: INVENTARIO / TABLA -->
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
+            <div class="card-header bg-white py-3 px-4 border-bottom">
+              <div class="row g-2 align-items-center">
+                <div class="col-md-5">
+                  <h5 class="mb-0 fw-bold text-granja">Inventario Publicado</h5>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                  <input
+                    type="text"
+                    class="form-control form-control-sm bg-light"
+                    placeholder="Buscar nombre o raza..."
+                    [ngModel]="filtroTexto()"
+                    (ngModelChange)="filtroTexto.set($event)">
+                </div>
+                <div class="col-sm-6 col-md-3">
+                  <select
+                    class="form-select form-select-sm bg-light"
+                    [ngModel]="filtroCategoria()"
+                    (ngModelChange)="filtroCategoria.set($event)">
+                    <option value="todas">Todas</option>
+                    <option value="gallinas">Gallinas</option>
+                    <option value="polluelos">Polluelos</option>
+                    <option value="huevos">Huevos</option>
+                    <option value="accesorios">Accesorios</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              @if (productosService.cargando()) {
+                <div class="text-center py-5">
+                  <div class="spinner-border text-granja" role="status"></div>
+                </div>
+              } @else if (productosTabla().length === 0) {
+                <div class="text-center py-5 px-3">
+                  <i class="bi bi-inbox fs-1 text-muted d-block mb-2"></i>
+                  <p class="text-muted mb-0">No hay productos registrados que coincidan con la búsqueda.</p>
+                </div>
+              } @else {
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light small text-uppercase text-muted">
+                    <tr>
+                      <th class="ps-4">Producto / Raza</th>
+                      <th>Categoría</th>
+                      <th>Precio</th>
+                      <th>Stock</th>
+                      <th class="text-center">Destacado</th>
+                      <th class="text-end pe-4">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (item of productosTabla(); track item.id) {
+                      <tr [class.table-warning]="editandoId() === item.id">
+                        <td class="ps-4">
+                          <div class="d-flex align-items-center gap-2">
+                            <img
+                              [src]="item.imagenUrl || 'https://placehold.co/80x80/2d5a27/ffffff?text=Ave'"
+                              [alt]="item.nombre"
+                              width="44"
+                              height="44"
+                              class="rounded object-fit-cover flex-shrink-0">
+                            <div>
+                              <div class="fw-bold small">{{ item.nombre }}</div>
+                              <small class="text-muted">{{ item.raza }}</small>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <span class="badge bg-light text-dark border text-capitalize">
+                            {{ item.categoria }}
+                          </span>
+                        </td>
+                        <td class="fw-semibold text-granja small">
+                          {{ item.precio | currency:'PEN':'S/ ' }}
+                        </td>
+                        <td>
+                          @if (item.stock > 0) {
+                            <span class="badge bg-success-subtle text-success">{{ item.stock }}</span>
+                          } @else {
+                            <span class="badge bg-danger-subtle text-danger">0</span>
+                          }
+                        </td>
+                        <td class="text-center">
+                          <button
+                            type="button"
+                            class="btn btn-sm border-0"
+                            [title]="item.destacado ? 'Quitar de portada' : 'Destacar en portada'"
+                            (click)="alternarDestacado(item)">
+                            <i class="bi {{ item.destacado ? 'bi-star-fill text-warning' : 'bi-star text-muted' }} fs-5"></i>
+                          </button>
+                        </td>
+                        <td class="text-end pe-4">
+                          <div class="btn-group btn-group-sm">
+                            <button
+                              type="button"
+                              class="btn btn-outline-primary"
+                              title="Editar"
+                              (click)="cargarParaEditar(item)">
+                              <i class="bi bi-pencil"></i>
+                            </button>
+                            <button
+                              type="button"
+                              class="btn btn-outline-danger"
+                              title="Eliminar"
+                              (click)="eliminarProducto(item)">
+                              <i class="bi bi-trash"></i>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+}

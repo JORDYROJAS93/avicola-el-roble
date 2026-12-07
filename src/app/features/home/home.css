@@ -1,0 +1,42 @@
+.hero-granja {
+  background: linear-gradient(135deg, var(--color-primario-oscuro) 0%, var(--color-primario) 100%);
+}
+
+.categoria-pill {
+  background-color: var(--color-fondo);
+  border: 1px solid rgba(45, 90, 39, 0.12);
+  transition: all 0.2s ease;
+}
+
+.categoria-pill:hover {
+  background-color: #f1ece3;
+  transform: translateX(4px);
+}
+
+.icono-cat {
+  width: 44px;
+  height: 44px;
+  background-color: rgba(45, 90, 39, 0.12);
+  color: var(--color-primario);
+}
+
+.icono-raza {
+  width: 48px;
+  height: 48px;
+  background-color: rgba(217, 138, 43, 0.15);
+  color: var(--color-secundario);
+}
+
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.08) !important;
+}
+
+.producto-img {
+  height: 220px;
+  object-fit: cover;
+}

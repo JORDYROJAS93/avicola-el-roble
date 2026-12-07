@@ -1,0 +1,69 @@
+<footer class="footer-granja text-light pt-5 pb-3 mt-auto">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Columna 1: Marca referencial -->
+      <div class="col-lg-4 col-md-6">
+        <div class="d-flex align-items-center mb-3">
+          <span class="footer-logo me-2 d-inline-flex align-items-center justify-content-center rounded-circle">
+            <i class="bi bi-feather fs-5"></i>
+          </span>
+          <h5 class="mb-0 fw-bold">Avícola El Roble</h5>
+        </div>
+        <p class="small text-light opacity-75">
+          Crianza responsable de aves ornamentales y de postura: Brahma, Silkie, Ponedoras,
+          polluelos saludables y huevos fértiles seleccionados.
+        </p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" class="text-light opacity-75 hover-dorado" aria-label="Facebook">
+            <i class="bi bi-facebook fs-5"></i>
+          </a>
+          <a href="#" class="text-light opacity-75 hover-dorado" aria-label="Instagram">
+            <i class="bi bi-instagram fs-5"></i>
+          </a>
+          <a href="#" class="text-light opacity-75 hover-dorado" aria-label="WhatsApp">
+            <i class="bi bi-whatsapp fs-5"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Columna 2: Navegación -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="text-uppercase fw-bold mb-3 text-dorado">Navegación</h6>
+        <ul class="list-unstyled small d-flex flex-column gap-2">
+          <li><a routerLink="/" class="footer-link">Inicio</a></li>
+          <li><a routerLink="/catalogo" class="footer-link">Catálogo completo</a></li>
+          <li><a routerLink="/nosotros" class="footer-link">Sobre nosotros</a></li>
+          <li><a routerLink="/login" class="footer-link">Acceso administrador</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Categorías -->
+      <div class="col-lg-3 col-md-6">
+        <h6 class="text-uppercase fw-bold mb-3 text-dorado">Categorías</h6>
+        <ul class="list-unstyled small d-flex flex-column gap-2">
+          <li><a routerLink="/catalogo/gallinas" class="footer-link">Gallinas Brahma y Silkie</a></li>
+          <li><a routerLink="/catalogo/gallinas" class="footer-link">Gallinas Ponedoras</a></li>
+          <li><a routerLink="/catalogo/polluelos" class="footer-link">Polluelos de raza</a></li>
+          <li><a routerLink="/catalogo/huevos" class="footer-link">Huevos fértiles y frescos</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 4: Contacto referencial -->
+      <div class="col-lg-3 col-md-6">
+        <h6 class="text-uppercase fw-bold mb-3 text-dorado">Contacto</h6>
+        <ul class="list-unstyled small opacity-75 d-flex flex-column gap-2">
+          <li><i class="bi bi-geo-alt-fill me-2 text-dorado"></i>Zona Rural / Parcela Demo</li>
+          <li><i class="bi bi-telephone-fill me-2 text-dorado"></i>+51 999 000 000</li>
+          <li><i class="bi bi-clock-fill me-2 text-dorado"></i>Lun - Sáb: 8:00 AM - 6:00 PM</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small opacity-75">
+      <p class="mb-2 mb-sm-0">© {{ anioActual }} Avícola El Roble (Marca Referencial). Todos los derechos reservados.</p>
+      <p class="mb-0">Hecho con dedicación para amantes de las aves.</p>
+    </div>
+  </div>
+</footer>

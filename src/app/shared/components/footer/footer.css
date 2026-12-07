@@ -1,0 +1,24 @@
+.footer-granja {
+  background-color: var(--color-primario-oscuro);
+}
+
+.footer-logo {
+  width: 36px;
+  height: 36px;
+  background-color: var(--color-secundario);
+  color: #ffffff;
+}
+
+.text-dorado {
+  color: var(--color-secundario);
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: var(--color-secundario);
+}
